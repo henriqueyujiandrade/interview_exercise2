@@ -26,3 +26,31 @@ Implement a REST API with the following endpoints.
   "short_url": "http://short.ly/abc123"
 }
 ```
+
+### Redirect
+**GET** `/{short_code}`
+
+#### Behavior:
+Redirect the client to the original URL.
+
+### Analytics
+**GET** `/stats/{short_code}`
+
+#### Response:
+```json
+{
+  "url": "https://example.com/articles/how-to-build-an-api",
+  "clicks": 42,
+  "created_at": "2026-03-11T10:00:00Z"
+}
+```
+
+## Constraints
+
+The system should handle:
+- **1,000 requests per second**
+
+## Bonus
+- URL expiration
+- Rate limiting
+- Caching
